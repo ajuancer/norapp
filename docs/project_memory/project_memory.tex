@@ -1,0 +1,263 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{plantuml}
+
+% Configuración de márgenes
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Configuración de colores para código
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codeblue}{rgb}{0.0,0.0,0.8}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{
+	backgroundcolor=\color{backcolour},
+	commentstyle=\color{codegray},
+	keywordstyle=\color{codeblue},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{red},
+	basicstyle=\ttfamily\small,
+	breakatwhitespace=false,
+	breaklines=true,
+	captionpos=b,
+	keepspaces=true,
+	numbers=left,
+	numbersep=5pt,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	tabsize=2,
+	frame=single
+}
+
+% Configuración de encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Documentación Técnica: Norapp}
+\rhead{Juan Cerdeño}
+\cfoot{\thepage}
+
+\title{
+	\vspace{2cm}
+	\textbf{Norapp}\\
+	\vspace{0.5cm}
+	\large Documentación Técnica y Guía de Operaciones\\
+	\vspace{1cm}
+}
+\author{Juan Cerdeño}
+\date{Mayo de 2026}
+
+\begin{document}
+	
+	\maketitle
+	\vfill
+	\begin{center}
+		\textbf{Resumen}\\
+		Norapp es una solución de código abierto orientada a la gestión integral de la organización Nora, permitiendo la administración de miembros, asistencias y facturación bajo una infraestructura robusta y escalable.
+	\end{center}
+	\newpage
+	
+	\tableofcontents
+	\newpage
+	
+	\section{Introducción}
+	\textbf{Norapp} es una aplicación desarrollada para centralizar y optimizar los flujos de trabajo de la organización Nora. El objetivo principal es proporcionar una herramienta eficiente para la gestión de usuarios, el seguimiento de actividades y la administración financiera.
+	
+	
+	
+	\section{Arquitectura del Sistema}
+	La aplicación utiliza el framework \href{https://www.djangoproject.com/}{Django}, implementando una arquitectura donde este actúa tanto como \textit{backend} (lógica de negocio y API) como \textit{frontend} (mediante el propio motor de plantillas).
+	
+	\subsection{Módulos Fundamentales}
+	El núcleo de la aplicación se divide en tres módulos principales:
+	\begin{itemize}
+		\item \textbf{Members (Miembros):} Gestión de perfiles de usuarios de servicios y socios (donantes o responsables de pagos).
+		\item \textbf{Attendance (Asistencia):} Registro de participación en actividades y control detallado de ausencias justificadas.
+		\item \textbf{Billing (Facturación):} Generación y administración de documentos de facturación.
+	\end{itemize}
+	
+	\subsection{Aplicaciones de Soporte}
+	Se incluyen aplicaciones auxiliares para el mantenimiento y la operatividad:
+	\begin{itemize}
+		\item \textbf{Users:} Gestión de acceso y perfiles de los operadores de la aplicación.
+		\item \textbf{\href{https://docs.allauth.org/en/latest/index.html}{Allauth}:} Integración para la gestión de autenticación y cuentas.
+		\item \textbf{Dashboard:} Interfaz visual para la visualización de métricas clave y estado general.
+	\end{itemize}
+	
+	\subsection{Infraestructura y Servicios}
+	La infraestructura de producción está completamente contenerizada y orquestada mediante \texttt{docker-compose}. El ecosistema se compone de múltiples servicios especializados que interactúan entre sí, garantizando escalabilidad, seguridad y eficiencia.
+	
+	\subsubsection{Servicios Principales}
+	El despliegue levanta los siguientes contenedores:
+	\begin{itemize}
+		\item \textbf{Django (\texttt{django}):} Contenedor principal que ejecuta la aplicación web (backend y frontend). Depende directamente de la base de datos y de la caché.
+		\item \textbf{PostgreSQL (\texttt{postgres}):} Motor de base de datos relacional encargado de la persistencia principal del sistema. Incluye herramientas para la generación de copias de seguridad.
+		\item \textbf{Traefik (\texttt{traefik}):} Proxy inverso perimetral. Enruta el tráfico, maneja el balanceo de carga y gestiona automáticamente los certificados SSL/TLS (ACME). Expone los puertos HTTP (80), HTTPS (443) y el panel de monitorización (5555).
+		\item \textbf{Nginx (\texttt{nginx}):} Servidor web ligero optimizado y dedicado en exclusiva a servir de manera eficiente los archivos estáticos y multimedia cargados por los usuarios.
+		\item \textbf{Redis (\texttt{redis}):} Base de datos en memoria (versión 7.2) utilizada como sistema de caché y como \textit{message broker} para el encolamiento de tareas asíncronas.
+	\end{itemize}
+	
+	\subsubsection{Servicios de Tareas Asíncronas (Celery)}
+	Para liberar de carga al servidor principal, las tareas pesadas o programadas se delegan a un clúster de Celery, que hereda la configuración del contenedor de Django:
+	\begin{itemize}
+		\item \textbf{Celery Worker (\texttt{celeryworker}):} Proceso encargado de ejecutar en segundo plano las tareas encoladas (por ejemplo, el envío masivo de correos).
+		\item \textbf{Celery Beat (\texttt{celerybeat}):} Planificador (\textit{scheduler}) que lanza tareas periódicas a intervalos regulares de tiempo.
+		\item \textbf{Flower (\texttt{flower}):} Interfaz web para la monitorización en tiempo real del clúster de Celery y el estado de las tareas.
+	\end{itemize}
+	
+	\subsubsection{Persistencia de Datos (Volúmenes)}
+	Para garantizar que la información no se pierda al reiniciar o actualizar los contenedores, se han definido volúmenes persistentes gestionados por Docker:
+	\begin{itemize}
+		\item \texttt{production\_postgres\_data}: Almacena los ficheros de datos internos del motor PostgreSQL.
+		\item \texttt{production\_postgres\_data\_backups}: Directorio destinado a almacenar las copias de seguridad generadas.
+		\item \texttt{production\_django\_media}: Volumen compartido donde se guardan los archivos subidos por los usuarios. Es escrito por Django y leído por Nginx.
+		\item \texttt{production\_traefik}: Persiste los certificados de seguridad (Let's Encrypt / ACME) para evitar alcanzar los límites de peticiones en los reinicios.
+		\item \texttt{production\_redis\_data}: Asegura la persistencia de los datos en caché y de las colas de mensajes de Redis.
+	\end{itemize}
+	
+	\section{Lógica de Negocio}
+	Para una comprensión profunda de las relaciones de datos, se recomienda consultar el diagrama Entidad-Relación (ER), el cual detalla la interacción entre miembros, actividades y facturas.
+	
+	\section{Guía de Despliegue}
+	El despliegue se realiza mediante \texttt{docker-compose}, garantizando consistencia entre entornos.
+	
+\subsection{Configuración de Credenciales}
+Antes de iniciar los servicios, deben configurarse las variables de entorno en el directorio \texttt{.envs/.production/}. A continuación, se detallan los valores y la estructura que deben contener los archivos respectivos:
+
+\vspace{0.3cm}
+\noindent \textbf{Archivo \texttt{.django}:}
+\begin{lstlisting}[language=bash]
+	DJANGO_SETTINGS_MODULE=config.settings.production
+	DJANGO_SECRET_KEY=
+	DJANGO_ADMIN_URL=/
+	DJANGO_ALLOWED_HOSTS=site.com
+\end{lstlisting}
+
+\vspace{0.3cm}
+\noindent \textbf{Archivo \texttt{.postgres}:}
+\begin{lstlisting}[language=bash]
+	# PostgreSQL
+	POSTGRES_HOST=
+	POSTGRES_PORT=
+	POSTGRES_DB=
+	POSTGRES_USER=
+	POSTGRES_PASSWORD=
+\end{lstlisting}
+	
+	\subsection{Construcción e Inicio}
+	Ejecute los siguientes comandos para preparar las imágenes e iniciar el sistema:
+	\begin{lstlisting}[language=bash]
+		docker compose -f docker-compose.production.yml build
+		
+		docker compose -f docker-compose.production.yml up -d
+	\end{lstlisting}
+	
+	\subsection{Migraciones de Base de Datos}
+	Para inicializar el esquema de la base de datos:
+	\begin{lstlisting}[language=bash]
+		docker compose -f docker-compose.local.yml run --rm django python manage.py makemigrations
+		docker compose -f docker-compose.local.yml run --rm django python manage.py migrate
+	\end{lstlisting}
+	
+	\subsection{Gestión de Usuarios}
+	Creación de administrador (superuser) y usuarios estándar:
+	\begin{lstlisting}[language=bash]
+		# Superusuario
+		docker compose -f docker-compose.local.yml run --rm django python manage.py createsuperuser
+		
+		# Usuario sin privilegios
+		docker compose -f docker-compose.local.yml run --rm django python manage.py createuser
+	\end{lstlisting}
+	
+	\subsection{Carga de Datos Iniciales}
+	Poblar el sistema con las actividades y precios vigentes de la organización:
+	\begin{lstlisting}[language=bash]
+		docker compose -f docker-compose.local.yml run --rm django python manage.py populate_nora_activities
+		docker compose -f docker-compose.local.yml run --rm django python manage.py populate_nora_prices
+	\end{lstlisting}
+	
+	\section{Mantenimiento}
+	
+	\subsection{Monitorización (Logs)}
+	Para inspeccionar los registros del proxy o de la aplicación:
+	\begin{lstlisting}[language=bash]
+		docker compose -f docker-compose.production.yml logs traefik
+	\end{lstlisting}
+	
+	\subsection{Copias de Seguridad (Backups)}
+	Gestión de respaldos de la base de datos:
+	\begin{lstlisting}[language=bash]
+		# Generar backup
+		docker compose -f docker-compose.production.yml exec postgres backup
+		
+		# Listar backups
+		docker compose -f production.yml exec postgres backups
+		
+		# Restaurar backup especifico
+		docker compose -f production.yml exec postgres restore backup_archivo.sql.gz
+	\end{lstlisting}
+	
+\section{Código Abierto y Licencia}
+
+\textbf{Norapp} es un proyecto de código abierto. Todo el código fuente, la configuración de la infraestructura y la documentación asociada están publicados de manera pública y pueden ser consultados, descargados o bifurcados (\textit{forked}) desde el repositorio oficial en GitHub:
+
+\begin{center}
+	\url{https://github.com/ajuancer/norapp}
+\end{center}
+
+\vspace{0.3cm}
+\noindent El software se distribuye bajo los términos de la \textbf{Licencia MIT}. \\
+Copyright \copyright{} 2026 Juan Cerdeño. \\
+
+\noindent Se concede permiso por la presente, de forma gratuita, a cualquier persona que obtenga una copia de este software y de los archivos de documentación asociados (el "Software"), para utilizar el Software sin restricción, incluyendo sin limitación los derechos de usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar, y/o vender copias del Software, y para permitir a las personas a las que se les proporcione el Software a hacer lo mismo, sujeta a las siguientes condiciones:
+
+\vspace{0.2cm}
+\noindent El aviso de copyright anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.
+
+\vspace{0.4cm}
+\begin{center}
+	\fbox{
+		\parbox{0.9\textwidth}{
+			\small \textit{\textbf{Exención de responsabilidad:} EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUYENDO PERO NO LIMITADA A GARANTÍAS DE COMERCIALIZACIÓN, IDONEIDAD PARA UN PROPÓSITO PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO LOS AUTORES O TITULARES DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UN LITIGIO, AGRAVIO O DE OTRO MODO, QUE SURJA DE O EN CONEXIÓN CON EL SOFTWARE O EL USO U OTRO TIPO DE ACCIONES EN EL SOFTWARE.}
+		}
+	}
+\end{center}
+
+\newpage
+\appendix
+\section{Diagramas UML}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{uml/members}
+	\caption{Diagrama del módulo de miembros}
+	\label{fig:members}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{uml/attendance}
+	\caption{Diagrama del módulo de asistencia}
+	\label{fig:attendance}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{uml/billing}
+	\caption{Diagrama del módulo de facturación}
+	\label{fig:billing}
+\end{figure}
+	
+\end{document}

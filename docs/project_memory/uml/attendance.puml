@@ -1,0 +1,42 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class node2 as "django.db.models.base.Model"
+class node1 as "norapp.attendance.models.Activity" {
+   description: TextField
+   name: CharField
+   sessions: QuerySet
+}
+class node3 as "norapp.attendance.models.Session" {
+   activity: ForeignKey
+   datetime: DateTimeField
+   notes: TextField
+   service_user: ForeignKey
+   state: CharField
+}
+class node0 as "norapp.members.models.ServiceUser" {
+   address: ForeignKey
+   birth_date: DateField
+   brothers: ManyToManyField
+   comment: TextField
+   deactivation_date: DateField
+   disability_data: OneToOneField
+   dni: CharField
+   email: EmailField
+   email_notifications: BooleanField
+   name: CharField
+   phone: CharField
+   registration_date: DateField
+   sessions: QuerySet
+   sponsors: ManyToManyField
+   surname: CharField
+}
+
+node1 "1" -[#595959,plain]-* "1" node2 
+node3 "1" -[#595959,plain]-* "1" node2 
+node3 "0..*" -[#595959,plain]-* "1" node1 
+node3 "0..*" -[#595959,plain]-* "1" node0 
+@enduml

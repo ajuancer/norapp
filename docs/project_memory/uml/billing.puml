@@ -1,0 +1,93 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class node6 as "django.db.models.base.Model"
+class node1 as "django.db.models.utils.AltersData"
+class node7 as "norapp.attendance.models.Activity" {
+	billing_price: QuerySet
+	description: TextField
+	name: CharField
+}
+class node10 as "norapp.billing.models.ActivityPrice" {
+	activity: OneToOneField
+	price_per_session: DecimalField
+}
+class node9 as "norapp.billing.models.BankAccount" {
+	account_number: CharField
+	bank_entity: CharField
+	branch_code: CharField
+	cadence: CharField
+	control_digit_1: CharField
+	control_digit_2: CharField
+	country_code: CharField
+	observations: TextField
+	service_user: OneToOneField
+	sponsor: OneToOneField
+}
+class node4 as "norapp.billing.models.Discount" {
+	name: CharField
+	receipt: ForeignKey
+	value: DecimalField
+}
+class node0 as "norapp.billing.models.Receipt" {
+	date_range_end: DateField
+	date_range_start: DateField
+	generation_date: DateTimeField
+	line_items: QuerySet
+	reference_number: CharField
+	service_user: ForeignKey
+	total: DecimalField
+}
+class node8 as "norapp.billing.models.ReceiptRow" {
+	activity: ForeignKey
+	number_of_sessions: PositiveIntegerField
+	price_per_session: DecimalField
+	receipt: ForeignKey
+	total: DecimalField
+}
+class node5 as "norapp.billing.models.ReceiptSequence" {
+	current_seed: PositiveIntegerField
+}
+class node2 as "norapp.members.models.ServiceUser" {
+	address: ForeignKey
+	bank_account: QuerySet
+	birth_date: DateField
+	brothers: ManyToManyField
+	comment: TextField
+	deactivation_date: DateField
+	disability_data: OneToOneField
+	dni: CharField
+	email: EmailField
+	email_notifications: BooleanField
+	name: CharField
+	phone: CharField
+	registration_date: DateField
+	sponsors: ManyToManyField
+	surname: CharField
+}
+class node3 as "norapp.members.models.Sponsor" {
+	bank_account: QuerySet
+	company: OneToOneField
+	individual: OneToOneField
+	observations: TextField
+	sponsor_number: AutoField
+}
+
+node6  "1" -[#595959,plain]-* "1" node1  
+node10 "1" -[#595959,plain]-* "1" node6  
+node10 "1" -[#595959,plain]-* "1" node7  
+node9  "1" -[#595959,plain]-* "1" node6  
+node9  "1" -[#595959,plain]-* "1" node2  
+node9  "1" -[#595959,plain]-* "1" node3  
+node4  "1" -[#595959,plain]-* "1" node6  
+node4  "0..*" -[#595959,plain]-* "1" node0  
+node0  "1" -[#595959,plain]-* "1" node6  
+node0  "0..*" -[#595959,plain]-* "1" node2  
+node8  "1" -[#595959,plain]-* "1" node6  
+node8  "0..*" -[#595959,plain]-* "1" node7  
+node8  "0..*" -[#595959,plain]-* "1" node0  
+node5  "1" -[#595959,plain]-* "1" node6  
+@enduml

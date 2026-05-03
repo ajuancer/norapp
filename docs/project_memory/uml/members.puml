@@ -1,0 +1,86 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class node6 as "django.db.models.base.Model"
+class node0 as "django.db.models.utils.AltersData"
+class node2 as "norapp.members.models.Address" {
+	additional_info: CharField
+	city: CharField
+	companies: QuerySet
+	postal_code: CharField
+	province: CharField
+	street_address: CharField
+}
+class node7 as "norapp.members.models.Company" {
+	address: ForeignKey
+	cif: CharField
+	comment: TextField
+	deactivation_date: DateField
+	email: EmailField
+	email_notifications: BooleanField
+	legal_name: CharField
+	registration_date: DateField
+	sponsor_profile: QuerySet
+}
+class node4 as "norapp.members.models.DisabilityData" {
+	center: CharField
+	degree: CharField
+	diagnostic: TextField
+	percentage: DecimalField
+	service_user: QuerySet
+}
+class node5 as "norapp.members.models.Individual" {
+	address: ForeignKey
+	comment: TextField
+	deactivation_date: DateField
+	dni: CharField
+	email: EmailField
+	email_notifications: BooleanField
+	name: CharField
+	phone: CharField
+	registration_date: DateField
+	sponsor_profile: QuerySet
+	surname: CharField
+}
+class node1 as "norapp.members.models.ServiceUser" {
+	address: ForeignKey
+	birth_date: DateField
+	brothers: ManyToManyField
+	comment: TextField
+	deactivation_date: DateField
+	disability_data: OneToOneField
+	dni: CharField
+	email: EmailField
+	email_notifications: BooleanField
+	name: CharField
+	phone: CharField
+	registration_date: DateField
+	serviceuser_set: QuerySet
+	sponsors: ManyToManyField
+	surname: CharField
+}
+class node3 as "norapp.members.models.Sponsor" {
+	company: OneToOneField
+	individual: OneToOneField
+	observations: TextField
+	sponsor_number: AutoField
+	sponsored_users: QuerySet
+}
+
+node6 "1" -[#595959,plain]-* "1" node0 
+node2 "1" -[#595959,plain]-* "1" node6 
+node7 "1" -[#595959,plain]-* "1" node6 
+node7 "0..*" -[#595959,plain]-* "1" node2 
+node4 "1" -[#595959,plain]-* "1" node6 
+node5 "0..*" -[#595959,plain]-* "1" node2 
+node1 "0..*" -[#595959,plain]-* "1" node2 
+node1 "1" -[#595959,plain]-* "1" node4 
+node1 "0..*" -[#595959,plain]-* "0..*" node1 
+node1 "0..*" -[#595959,plain]-* "0..*" node3 
+node3 "1" -[#595959,plain]-* "1" node6 
+node3 "1" -[#595959,plain]-* "1" node7 
+node3 "1" -[#595959,plain]-* "1" node5 
+@enduml
