@@ -1,0 +1,37 @@
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+<form hx-post="{{ form_action }}"
+      hx-target="#content-block"
+      hx-swap="outerHTML"
+      method="post">
+  {% csrf_token %}
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Session details" %}</div>
+    <div class="card-body">
+      <!-- Session specific fields -->
+      {{ form.activity|as_crispy_field }}
+      {{ form.service_user|as_crispy_field }}
+      <div class="row">
+        <div class="col-md-6">{{ form.datetime|as_crispy_field }}</div>
+        <div class="col-md-6">{{ form.state|as_crispy_field }}</div>
+      </div>
+      <hr />
+      {{ form.notes|as_crispy_field }}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit"
+            class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
+      <i class="bi bi-check-circle"></i> {{ submit_label }}
+    </button>
+    <button type="button"
+            class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+            hx-get="{{ cancel_url }}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-x-circle"></i> {{ cancel_label|default:"Cancelar" }}
+    </button>
+  </div>
+</form>

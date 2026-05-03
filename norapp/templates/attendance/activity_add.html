@@ -1,0 +1,20 @@
+{% extends "attendance/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'attendance:activity-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Activity" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{% translate "New activity" %}</span>
+{% endblock breadcrumb %}
+{% block inner_content %}
+  {% url 'attendance:activity-add' as form_action %}
+  {% url 'attendance:activity-list' as cancel_url %}
+  {% include "attendance/partials/activity_form_fields.html" with form_action=form_action price_form=price_form submit_label="Guardar" cancel_url=cancel_url %}
+{% endblock inner_content %}

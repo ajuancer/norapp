@@ -1,0 +1,185 @@
+{% extends "members/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'members:serviceuser-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Service users" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{{ user.name }} {{ user.surname }}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <button type="button"
+          class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+          hx-get="{% url 'members:serviceuser-edit' user.pk %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+    <i class="bi bi-pencil-square"></i> {% translate "Edit" %}
+  </button>
+  <button type="button"
+          class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#deleteConfirmModal">
+    <i class="bi bi-trash3"></i> {% translate "Delete" %}
+  </button>
+{% endblock header_actions %}
+{% block inner_content %}
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Personal information" %}</div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p>
+            <strong>DNI:</strong> {{ user.dni }}
+          </p>
+          <p>
+            <strong>{% translate "Email" %}:</strong> {{ user.email }}
+          </p>
+          <p>
+            <strong>{% translate "Email notifications" %}:</strong> {{ user.email_notifications|yesno:"Sí,No" }}
+          </p>
+          <p>
+            <strong>{% translate "Phone" %}:</strong> {{ user.phone }}
+          </p>
+          <p>
+            <strong>{% translate "Address" %}:</strong> {{ user.address|default:"n/a" }}
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p>
+            <strong>{% translate "Birth date" %}:</strong> {{ user.birth_date|date:"Y-m-d" }}
+          </p>
+          <p>
+            <strong>{% translate "Registration date" %}:</strong> {{ user.registration_date|date:"Y-m-d" }}
+          </p>
+          <p>
+            <strong>{% translate "Deactivation date" %}:</strong> {{ user.deactivation_date|date:"Y-m-d"|default:"Activo" }}
+          </p>
+        </div>
+      </div>
+      {% if user.comment %}
+        <hr />
+        <p class="mb-0">{{ user.comment }}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Disability data" %}</div>
+    <div class="card-body">
+      {% if user.disability_data %}
+        <div class="row">
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Percentage" %}:</strong> {{ user.disability_data.percentage }}%
+            </p>
+            <p>
+              <strong>{% translate "Degree" %}:</strong> {{ user.disability_data.get_degree_display }}
+            </p>
+            <p>
+              <strong>{% translate "Center" %}:</strong> {{ user.disability_data.center }}
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Diagnostic" %}:</strong> {{ user.disability_data.diagnostic }}
+            </p>
+          </div>
+        </div>
+      {% else %}
+        <span class="text-muted">{% translate "No disability registered" %}.</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if user.bank_account %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
+        <span>{% translate "Bank account" %}</span>
+      </div>
+      <div class="card-body">
+        <!-- Formatted Account Number -->
+        <div class="mb-3">
+          <div class="fs-5 font-monospace bg-light p-3 rounded border">
+            {{ user.bank_account.country_code }}{{ user.bank_account.control_digit_1 }}
+            <span class="ms-2">{{ user.bank_account.bank_entity }}</span>
+            <span class="ms-2">{{ user.bank_account.branch_code }}</span>
+            <span class="ms-2">{{ user.bank_account.control_digit_2 }}</span>
+            <span class="ms-2">{{ user.bank_account.account_number }}</span>
+          </div>
+        </div>
+        <!-- Observations (Only shows if they exist) -->
+        {% if user.bank_account.observations %}
+          <div>
+            <label class="text-muted small fw-bold text-uppercase mb-1">{% translate "Observations" %}</label>
+            <p class="mb-0 text-secondary bg-light p-2 rounded border border-light">{{ user.bank_account.observations }}</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  {% if user.sponsors.exists %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">{% translate "Sponsors" %}</div>
+      <div class="card-body">
+        <ul class="mb-0 mt-1">
+          {% for sponsor in user.sponsors.all %}
+            <li>
+              {% if sponsor.company %}
+                {{ sponsor.name }}
+              {% else %}
+                {{ sponsor.individual.name }} {{ sponsor.individual.surname }} ({{ sponsor.individual.dni }})
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+  {% if user.brothers.exists %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">{% translate "Brothers" %}</div>
+      <div class="card-body">
+        <ul class="mb-0 mt-1">
+          {% for brother in user.brothers.all %}
+            <li>{{ brother.name }} {{ brother.surname }} ({{ brother.dni }})</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+  <div class="modal fade"
+       id="deleteConfirmModal"
+       tabindex="-1"
+       aria-labelledby="deleteConfirmModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteConfirmModalLabel">{% translate "Confirm deletion" %}</h5>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          {% translate "Are you sure you want to delete" %} <strong>{{ user.name }} {{ user.surname }}</strong>? {% translate "This action cannot be undone" %}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button"
+                  class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+                  hx-delete="{% url 'members:serviceuser-delete' user.pk %}"
+                  hx-target="#content-block"
+                  hx-swap="outerHTML"
+                  hx-push-url="true"
+                  data-bs-dismiss="modal">{% translate "Yes, delete" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock inner_content %}

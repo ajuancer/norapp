@@ -1,0 +1,20 @@
+{% extends "members/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'members:sponsor-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Sponsors" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{% translate "New sponsor" %}</span>
+{% endblock breadcrumb %}
+{% block inner_content %}
+  {% url 'members:sponsor-add' as form_action %}
+  {% url 'members:sponsor-list' as cancel_url %}
+  {% include "members/partials/sponsor_form_fields.html" with form_action=form_action submit_label="Guardar" cancel_url=cancel_url %}
+{% endblock inner_content %}

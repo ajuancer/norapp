@@ -1,0 +1,46 @@
+{% extends "members/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <span class="fw-semibold">{% translate "Service users" %}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <div class="d-flex align-items-center gap-3">
+    <!-- Button -->
+    <button class="btn btn-outline-primary d-inline-flex align-items-center gap-2 text-nowrap"
+            hx-get="{% url 'members:serviceuser-add' %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-person-plus"></i> {% translate "Add service user" %}
+    </button>
+    <!-- Search Input -->
+    <input class="form-control"
+           type="search"
+           name="q"
+           placeholder="{% translate 'Search by name, DNI, or email...' %}"
+           hx-get="{% url 'members:serviceuser-list' %}"
+           hx-trigger="input changed delay:500ms, search"
+           hx-target="#table-body"
+           hx-swap="innerHTML" />
+  </div>
+{% endblock header_actions %}
+{% block inner_content %}
+  <table class="table table-hover align-middle shadow-sm rounded">
+    <thead class="table-light">
+      <tr>
+        <th>{% translate "Name" %}</th>
+        <th>{% translate "Birth date" %}</th>
+        <th>{% translate "Disability degree" %}</th>
+        <th>{% translate "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"
+           hx-trigger="refreshTable from:body"
+           hx-get="?page=1"
+           hx-swap="innerHTML">
+      {% include "members/partials/serviceuser_table_body.html" %}
+    </tbody>
+  </table>
+{% endblock inner_content %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Server error" %}
+{% endblock title %}
+{% block content %}
+  <h1>Ooops!!! 500</h1>
+  <h3>{% translate "Looks like something went wrong" %}</h3>
+  <p>{% translate "Contact IT." %}</p>
+{% endblock content %}

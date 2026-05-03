@@ -1,0 +1,28 @@
+{% load i18n %}
+
+<dl class="row mb-0">
+  <dt class="col-sm-4 text-muted">{% translate "Service user" %}</dt>
+  <dd class="col-sm-8 fw-semibold">
+    {{ session.service_user }}
+  </dd>
+  <dt class="col-sm-4 text-muted">{% translate "Activity" %}</dt>
+  <dd class="col-sm-8">
+    {{ session.activity.name }}
+  </dd>
+  <dt class="col-sm-4 text-muted">{% translate "Date and time" %}</dt>
+  <dd class="col-sm-8">
+    {{ session.datetime|date:"l, F j, Y" }} at {{ session.datetime|time:"H:i" }}
+  </dd>
+  <dt class="col-sm-4 text-muted">{% translate "State" %}</dt>
+  <dd class="col-sm-8">
+    <span class="badge bg-secondary">{{ session.get_state_display }}</span>
+  </dd>
+  <dt class="col-sm-4 text-muted mt-3">{% translate "Notes" %}</dt>
+  <dd class="col-sm-8 mt-3">
+    {% if session.notes %}
+      {{ session.notes|linebreaksbr }}
+    {% else %}
+      <em class="text-muted">{% translate "No notes were written for this session" %}</em>
+    {% endif %}
+  </dd>
+</dl>

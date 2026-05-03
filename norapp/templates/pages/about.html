@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "About" %} Norapp
+{% endblock title %}
+{% block content %}
+  <h1>{% translate "Sobre" %} Norapp</h1>
+  <p>
+    {% blocktranslate trimmed with gh_link="https://www.github.com/ajuancer/norapp" %}
+      A simple, easy-to-use microservice for full organization management. Developed with coffee and heart by juancer.
+      More information at <a href={{ gh_link }}>the github repository</a>.
+    {% endblocktranslate %}
+  </p>
+{% endblock content %}

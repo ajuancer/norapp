@@ -1,0 +1,28 @@
+{% extends "members/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'members:serviceuser-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Service user" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'members:serviceuser-unfold' user.pk %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{{ user.name }} {{ user.surname }}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{% translate "Edit user" %}</span>
+{% endblock breadcrumb %}
+{% block inner_content %}
+  {% url 'members:serviceuser-edit' user.pk as form_action %}
+  {% url 'members:serviceuser-unfold' user.pk as cancel_url %}
+  {% include "members/partials/serviceuser_form_fields.html" with form_action=form_action submit_label="Guardar cambios" cancel_url=cancel_url %}
+{% endblock inner_content %}

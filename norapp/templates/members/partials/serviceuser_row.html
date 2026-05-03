@@ -1,0 +1,15 @@
+<tr id="user-row-{{ user.pk }}">
+  <td>{{ user.name }} {{ user.surname }}</td>
+  <td>{{ user.birth_date|date:"Y-m-d" }}</td>
+  <td>{{ user.disability_data.get_degree_display|default:"None" }}</td>
+  <td>
+    <button class="btn btn-sm btn-link text-info text-decoration-none"
+            title="View User Details"
+            hx-get="{% url 'members:serviceuser-unfold' user.pk %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-eye fs-5"></i>
+    </button>
+  </td>
+</tr>

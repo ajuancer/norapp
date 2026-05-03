@@ -1,0 +1,216 @@
+{% extends "members/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'members:sponsor-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Sponsors" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{{ sponsor.name }}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <button type="button"
+          class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+          hx-get="{% url 'members:sponsor-edit' sponsor.pk %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+    <i class="bi bi-pencil-square"></i> {% translate "Edit" %}
+  </button>
+  <button type="button"
+          class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#deleteConfirmModal">
+    <i class="bi bi-trash3"></i> {% translate "Delete" %}
+  </button>
+{% endblock header_actions %}
+{% block inner_content %}
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Sponsor information" %}</div>
+    <div class="card-body">
+      {% if sponsor.individual %}
+        <div class="mb-3">
+          <span class="badge bg-primary">{% translate "Individual" %}</span>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Name" %}:</strong> {{ sponsor.individual.name }} {{ sponsor.individual.surname }}
+            </p>
+            <p>
+              <strong>{% translate "DNI" %}:</strong> {{ sponsor.individual.dni }}
+            </p>
+            <p>
+              <strong>{% translate "Phone" %}:</strong> {{ sponsor.individual.phone }}
+            </p>
+            <p>
+              <strong>{% translate "Email" %}:</strong> {{ sponsor.individual.email }}
+            </p>
+            <p>
+              <strong>{% translate "Email notifications" %}:</strong> {{ sponsor.individual.email_notifications|yesno:"Sí,No" }}
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Registration date" %}:</strong> {{ sponsor.individual.registration_date|date:"Y-m-d" }}
+            </p>
+            <p>
+              <strong>{% translate "Deactivation date" %}:</strong> {{ sponsor.individual.deactivation_date|date:"Y-m-d"|default:"Active" }}
+            </p>
+            <p>
+              <strong>{% translate "Addres" %}:</strong> {{ sponsor.individual.address|default:"n/a" }}
+            </p>
+          </div>
+        </div>
+        {% if sponsor.individual.comment %}
+          <hr />
+          <p class="mb-0">
+            <strong>{% translate "Comments" %}</strong> {{ sponsor.individual.comment }}
+          </p>
+        {% endif %}
+      {% elif sponsor.company %}
+        <div class="mb-3">
+          <span class="badge bg-secondary">{% translate "Company" %}</span>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Legal name" %}:</strong> {{ sponsor.company.legal_name }}
+            </p>
+            <p>
+              <strong>{% translate "CIF / VAT Number" %}:</strong> {{ sponsor.company.cif }}
+            </p>
+            <p>
+              <strong>{% translate "Email" %}:</strong> {{ sponsor.company.email }}
+            </p>
+            <p>
+              <strong>{% translate "Email Notifications" %}:</strong> {{ sponsor.company.email_notifications|yesno:"Sí,No" }}
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p>
+              <strong>{% translate "Registration date" %}:</strong> {{ sponsor.company.registration_date|date:"Y-m-d" }}
+            </p>
+            <p>
+              <strong>{% translate "Deactivation date" %}:</strong> {{ sponsor.company.deactivation_date|date:"Y-m-d"|default:"Activo" }}
+            </p>
+            <p>
+              <strong>{% translate "Address" %}:</strong> {{ sponsor.company.address|default:"n/a" }}
+            </p>
+          </div>
+        </div>
+        {% if sponsor.company.comment %}
+          <hr />
+          <p class="mb-0">{{ sponsor.company.comment }}</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Sponsored Service Users" %}</div>
+    <div class="card-body">
+      {% if sponsor.sponsored_users.exists %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>{% translate "Name" %}</th>
+                <th>{% translate "DNI" %}</th>
+                <th class="text-end">{% translate "Actions" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in sponsor.sponsored_users.all %}
+                <tr>
+                  <td>{{ user.name }} {{ user.surname }}</td>
+                  <td>{{ user.dni }}</td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-link text-info p-0"
+                            title="View User Details"
+                            hx-get="{% url 'members:serviceuser-unfold' user.pk %}"
+                            hx-target="#content-block"
+                            hx-swap="outerHTML"
+                            hx-push-url="true">
+                      <i class="bi bi-eye fs-5"></i>
+                    </button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">{% translate "This sponsor is not currently linked to any service users." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% if sponsor.observations %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">{% translate "Sponsor Observations" %}</div>
+      <div class="card-body">
+        <p class="mb-0">{{ sponsor.observations }}</p>
+      </div>
+    </div>
+  {% endif %}
+  {% if sponsor.bank_account %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
+        <span>{% translate "Bank Account" %}</span>
+      </div>
+      <div class="card-body">
+        <!-- Formatted Account Number -->
+        <div class="mb-3">
+          <div class="fs-5 font-monospace bg-light p-3 rounded border">
+            {{ sponsor.bank_account.country_code }}{{ sponsor.bank_account.control_digit_1 }}
+            <span class="ms-2">{{ sponsor.bank_account.bank_entity }}</span>
+            <span class="ms-2">{{ sponsor.bank_account.branch_code }}</span>
+            <span class="ms-2">{{ sponsor.bank_account.control_digit_2 }}</span>
+            <span class="ms-2">{{ sponsor.bank_account.account_number }}</span>
+          </div>
+        </div>
+        <!-- Observations (Only shows if they exist) -->
+        {% if user.bank_account.observations %}
+          <div>
+            <label class="text-muted small fw-bold text-uppercase mb-1">{% translate "Observations" %}</label>
+            <p class="mb-0 text-secondary bg-light p-2 rounded border border-light">{{ user.bank_account.observations }}</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  <div class="modal fade"
+       id="deleteConfirmModal"
+       tabindex="-1"
+       aria-labelledby="deleteConfirmModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteConfirmModalLabel">{% translate "Confirm Deletion" %}</h5>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          {% translate "Are you sure you want to delete Sponsor" %} <strong>#{{ sponsor.sponsor_number }} - {{ sponsor.name }}</strong>? {% translate "This action cannot be undone." %}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" %}</button>
+          <button type="button"
+                  class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+                  hx-delete="{% url 'members:sponsor-delete' sponsor.pk %}"
+                  hx-target="#content-block"
+                  hx-swap="outerHTML"
+                  hx-push-url="true"
+                  data-bs-dismiss="modal">{% translate "Yes, delete" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock inner_content %}

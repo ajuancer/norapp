@@ -1,0 +1,251 @@
+{% load crispy_forms_tags %}
+{% load i18n %}
+
+<form hx-post="{{ form_action }}"
+      hx-target="#content-block"
+      hx-swap="outerHTML"
+      method="post">
+  {% csrf_token %}
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Personal information" %}</div>
+    <div class="card-body">
+      {{ form.dni|as_crispy_field }}
+      {{ form.name|as_crispy_field }}
+      {{ form.surname|as_crispy_field }}
+      {{ form.phone|as_crispy_field }}
+      {{ form.email|as_crispy_field }}
+      {{ form.email_notifications|as_crispy_field }}
+      {{ form.birth_date|as_crispy_field }}
+      {{ form.registration_date|as_crispy_field }}
+      {{ form.deactivation_date|as_crispy_field }}
+      {{ form.comment|as_crispy_field }}
+      <hr />
+      <h6 class="fw-semibold mt-3 mb-3">{% translate "Address" %}</h6>
+      {{ address_form|crispy }}
+    </div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Disability data" %}</div>
+    <div class="card-body">
+      {{ disability_form.percentage|as_crispy_field }}
+      {{ disability_form.degree|as_crispy_field }}
+      {{ disability_form.center|as_crispy_field }}
+      {{ disability_form.diagnostic|as_crispy_field }}
+    </div>
+  </div>
+  <!-- Bank Account Section -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">
+      {% translate "Bank account" %} <span class="text-muted fw-normal fs-6">({% translate "Optional" %})</span>
+    </div>
+    <div class="card-body">
+      <label class="form-label mb-2 text-muted small">
+        {% translate "Format: Country - Control - Entity - Branch - Control - Account" %}
+      </label>
+      <div class="d-flex flex-wrap gap-2 align-items-start">
+        <!-- Country Code -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.country_code.html_name }}"
+                 id="{{ bank_form.country_code.id_for_label }}"
+                 class="form-control text-center bank-input text-uppercase"
+                 maxlength="2"
+                 placeholder="ES"
+                 value="{{ bank_form.country_code.value|default_if_none:'' }}" />
+          {% if bank_form.country_code.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.country_code.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Control Digit 1 -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.control_digit_1.html_name }}"
+                 id="{{ bank_form.control_digit_1.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="2"
+                 placeholder="00"
+                 value="{{ bank_form.control_digit_1.value|default_if_none:'' }}" />
+          {% if bank_form.control_digit_1.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.control_digit_1.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Bank Entity -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.bank_entity.html_name }}"
+                 id="{{ bank_form.bank_entity.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="4"
+                 placeholder="0000"
+                 value="{{ bank_form.bank_entity.value|default_if_none:'' }}" />
+          {% if bank_form.bank_entity.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.bank_entity.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Branch Code -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.branch_code.html_name }}"
+                 id="{{ bank_form.branch_code.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="4"
+                 placeholder="0000"
+                 value="{{ bank_form.branch_code.value|default_if_none:'' }}" />
+          {% if bank_form.branch_code.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.branch_code.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Control Digit 2 -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.control_digit_2.html_name }}"
+                 id="{{ bank_form.control_digit_2.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="2"
+                 placeholder="00"
+                 value="{{ bank_form.control_digit_2.value|default_if_none:'' }}" />
+          {% if bank_form.control_digit_2.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.control_digit_2.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Account Number -->
+        <div class="flex-grow-1 bankAccount">
+          <input type="text"
+                 name="{{ bank_form.account_number.html_name }}"
+                 id="{{ bank_form.account_number.id_for_label }}"
+                 class="form-control bank-input"
+                 maxlength="10"
+                 placeholder="0000000000"
+                 value="{{ bank_form.account_number.value|default_if_none:'' }}" />
+          {% if bank_form.account_number.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.account_number.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% if bank_form.non_field_errors %}
+        <div class="text-danger mt-2 small">{{ bank_form.non_field_errors.0 }}</div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Sponsors" %}</div>
+    <div class="card-body">{{ form.sponsors|as_crispy_field }}</div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Brothers" %}</div>
+    <div class="card-body">{{ form.brothers|as_crispy_field }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit"
+            class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
+      <i class="bi bi-check-circle"></i> {{ submit_label }}
+    </button>
+    <button type="button"
+            class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+            hx-get="{{ cancel_url }}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-x-circle"></i> {{ cancel_label|default:"Cancelar" }}
+    </button>
+  </div>
+</form>
+<script>
+  // TODO pending to zip
+  (function() {
+    const addressInput = document.getElementById('id_address-street_address');
+    let suggestionsList = document.getElementById('osm-suggestions');
+    let timeoutId;
+
+    if (addressInput && suggestionsList) {
+
+      const streetAddressContainer = document.getElementById('div_id_address-street_address');
+      if (streetAddressContainer) {
+        streetAddressContainer.classList.add('position-relative'); // Ensure parent is relative
+        streetAddressContainer.appendChild(suggestionsList); // Move UL inside this specific div
+      }
+
+      addressInput.addEventListener('input', function() {
+        clearTimeout(timeoutId);
+        const query = this.value;
+
+        if (query.length < 3) {
+          suggestionsList.classList.add('d-none');
+          return;
+        }
+
+        timeoutId = setTimeout(() => {
+          fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5&lon=-3&lat=40`)
+            .then(response => response.json())
+            .then(data => {
+              suggestionsList.innerHTML = '';
+
+              if (data.features.length > 0) {
+                suggestionsList.classList.remove('d-none');
+
+                data.features.forEach(feature => {
+                  const props = feature.properties;
+                  const addressParts = [props.street || props.name, props.housenumber, props.city, props.postcode].filter(Boolean);
+                  const fullAddress = addressParts.join(', ');
+
+                  const li = document.createElement('li');
+                  li.className = 'list-group-item list-group-item-action cursor-pointer';
+                  li.style.cursor = 'pointer'; // Ensure pointer shows on hover
+                  li.textContent = fullAddress;
+
+                  li.addEventListener('click', function() {
+                    addressInput.value = (props.street || props.name || '') + (props.housenumber ? ' ' + props.housenumber : '');
+                    suggestionsList.classList.add('d-none');
+
+                    document.getElementById('id_address-city').value = props.city || '';
+                    document.getElementById('id_address-postal_code').value = props.postcode || '';
+                  });
+
+                  suggestionsList.appendChild(li);
+                });
+              } else {
+                suggestionsList.classList.add('d-none');
+              }
+            })
+            .catch(error => console.error('Error fetching OSM data:', error));
+        }, 300);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (e.target !== addressInput && e.target !== suggestionsList) {
+          suggestionsList.classList.add('d-none');
+        }
+      });
+    }
+  })();
+</script>
+<script>
+  // Bank Account Auto-Advance Logic
+  (function() {
+    const bankInputs = document.querySelectorAll('.bank-input');
+
+    bankInputs.forEach((input, index) => {
+      // Move forward on input
+      input.addEventListener('input', function() {
+        if (this.value.length >= this.maxLength) {
+          if (index < bankInputs.length - 1) {
+            bankInputs[index + 1].focus();
+          }
+        }
+      });
+
+      // Move backward on backspace if empty
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+          e.preventDefault(); // Prevent deleting the last char of the previous input instantly
+          bankInputs[index - 1].focus();
+        }
+      });
+    });
+  })();
+</script>

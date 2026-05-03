@@ -1,0 +1,106 @@
+{% load i18n %}
+
+<!-- Mobile Top Bar -->
+<header class="d-md-none d-flex align-items-center justify-content-between p-3 bg-light border-bottom w-100">
+  <span class="fs-4 fw-bold m-0">Norapp</span>
+  <!-- Hamburger Button -->
+  <button class="navbar-toggler border-0 bg-transparent"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarMenu"
+          aria-controls="sidebarMenu"
+          aria-label="{% translate 'Toggle menu' %}">
+    <span class="navbar-toggler-icon fs-2">
+      <i class="bi bi-list"></i>
+    </span>
+  </button>
+</header>
+<!-- Sidebar offcanvas -->
+<aside class="offcanvas-md offcanvas-start sidebar bg-light border-end d-flex flex-column"
+       tabindex="-1"
+       id="sidebarMenu"
+       aria-labelledby="sidebarMenuLabel">
+  <!-- Offcanvas header -->
+  <div class="offcanvas-header border-bottom d-md-none">
+    <h5 class="offcanvas-title fs-4 fw-bold m-0" id="sidebarMenuLabel">Norapp</h5>
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            data-bs-target="#sidebarMenu"
+            aria-label="{% translate 'Close' %}"></button>
+  </div>
+  <!-- Offcanvas Body containing the links -->
+  <div class="offcanvas-body d-flex flex-column p-3 flex-grow-1 overflow-auto">
+    <!-- Desktop Title -->
+    <a href="{% url 'home' %}"
+       class="d-none d-md-flex align-items-center mb-3 link-dark text-decoration-none"
+       aria-label="{% translate 'Norapp Home' %}">
+      <span class="fs-4 fw-bold m-0">Norapp</span>
+    </a>
+    <hr class="d-none d-md-block mt-0" />
+    <!-- Main Navigation -->
+    {% if request.user.is_authenticated %}
+      <nav class="d-flex flex-column flex-grow-1"
+           aria-label="{% translate 'Main navigation' %}">
+        <span class="fs-6 fw-semibold text-uppercase text-secondary mb-2 mt-2">{% translate "Members" %}</span>
+        <!-- Service app -->
+        <ul class="nav nav-pills flex-column mb-3">
+          <li class="nav-item">
+            <a href="{% url 'members:serviceuser-list' %}"
+               class="nav-link link-dark">{% translate "Service users" %}</a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'members:sponsor-list' %}" class="nav-link link-dark">{% translate "Sponsor" %}</a>
+          </li>
+        </ul>
+        <!-- Attendace ap -->
+        <span class="fs-6 fw-semibold text-uppercase text-secondary mb-2">{% translate "Attendance" %}</span>
+        <ul class="nav nav-pills flex-column mb-3">
+          <li class="nav-item">
+            <a href="{% url 'attendance:activity-list' %}"
+               class="nav-link link-dark">{% translate "Activities" %}</a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'attendance:session-list' %}" class="nav-link link-dark">{% translate "Session" %}</a>
+          </li>
+        </ul>
+        <!-- Billing app -->
+        <span class="fs-6 fw-semibold text-uppercase text-secondary mb-2">{% translate "Billing" %}</span>
+        <ul class="nav nav-pills flex-column mb-auto">
+          <li class="nav-item">
+            <a href="{% url 'billing:receipt-list' %}" class="nav-link link-dark">{% translate "Billing" %}</a>
+          </li>
+        </ul>
+      </nav>
+      <hr />
+    {% endif %}
+    <!-- Session Navigation -->
+    <nav aria-label="{% translate 'User session' %}">
+      <span class="fs-6 fw-semibold text-uppercase text-secondary mb-2 mt-2">{% translate "Session" %}</span>
+      <ul class="nav nav-pills flex-column">
+        {% if request.user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link link-dark"
+               href="{% url 'users:detail' request.user.username %}">{% translate "My Profile" %}</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link link-dark" href="{% url 'account_logout' %}">{% translate "Sign Out" %}</a>
+          </li>
+        {% else %}
+          {% if ACCOUNT_ALLOW_REGISTRATION %}
+            <li class="nav-item">
+              <a id="sign-up-link"
+                 class="nav-link link-dark"
+                 href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
+            </li>
+          {% endif %}
+          <li class="nav-item">
+            <a id="log-in-link"
+               class="nav-link link-dark"
+               href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</aside>

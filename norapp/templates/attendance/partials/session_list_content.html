@@ -1,0 +1,36 @@
+{% extends "attendance/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <span class="fw-semibold">{% translate "Sessions" %}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <input class="form-control"
+         type="search"
+         name="q"
+         placeholder="{% translate 'Search by name, DNI, or email...' %}"
+         hx-get="{% url 'attendance:session-list' %}"
+         hx-trigger="input changed delay:500ms, search"
+         hx-target="#table-body"
+         hx-swap="innerHTML" />
+{% endblock header_actions %}
+{% block inner_content %}
+  <table class="table table-hover align-middle shadow-sm rounded">
+    <thead class="table-light">
+      <tr>
+        <th>{% translate "Name" %}</th>
+        <th>{% translate "User" %}</th>
+        <th>{% translate "Date" %}</th>
+        <th>{% translate "State" %}</th>
+        <th>{% translate "Notes" %}</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"
+           hx-trigger="refreshTable from:body"
+           hx-get="?page=1"
+           hx-swap="innerHTML">
+      {% include "attendance/partials/session_table_body.html" %}
+    </tbody>
+  </table>
+{% endblock inner_content %}

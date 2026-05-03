@@ -1,0 +1,15 @@
+{% load i18n %}
+
+{% for activity in page_obj %}
+  {% include "attendance/partials/activity_row.html" %}
+{% endfor %}
+{% if page_obj.has_next %}
+  <tr id="replaceMe">
+    <td colspan="4" class="text-center">
+      <button class="btn btn-secondary"
+              hx-get="?page={{ page_obj.next_page_number }}"
+              hx-target="#replaceMe"
+              hx-swap="outerHTML">{% translate "Load more activities" %}...</button>
+    </td>
+  </tr>
+{% endif %}

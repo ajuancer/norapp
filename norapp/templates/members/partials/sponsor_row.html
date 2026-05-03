@@ -1,0 +1,30 @@
+{% load i18n %}
+
+<tr id="sponsor-row-{{ sponsor.pk }}">
+  <td>#{{ sponsor.sponsor_number }}</td>
+  <td>{{ sponsor.name }}</td>
+  <td>
+    {% if sponsor.company %}
+      {% translate "Company" %}
+    {% elif sponsor.individual %}
+      {% translate "Individual" %}
+    {% endif %}
+  </td>
+  <td>
+    {% if sponsor.sponsored_users.exists %}
+      {% translate "Affected" %}
+    {% else %}
+      {% translate "Collaborator" %}
+    {% endif %}
+  </td>
+  <td>
+    <button class="btn btn-sm btn-link text-info text-decoration-none"
+            title="{% translate "View sponsor details" %}"
+            hx-get="{% url 'members:sponsor-unfold' sponsor.pk %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-eye fs-5"></i>
+    </button>
+  </td>
+</tr>

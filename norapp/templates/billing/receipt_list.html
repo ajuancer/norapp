@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Billing" %} - Norapp
+{% endblock title %}
+{% block content %}
+  {% include "billing/partials/receipt_list_content.html" %}
+{% endblock content %}

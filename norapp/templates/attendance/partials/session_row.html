@@ -1,0 +1,9 @@
+{% load i18n %}
+
+<tr id="session-row-{{ session.pk }}">
+  <td>{{ session.activity.name }}</td>
+  <td>{{ session.service_user }}</td>
+  <td>{{ session.datetime }}</td>
+  <td>{{ session.get_state_display }}</td>
+  <td>{{ session.notes }}</td>
+</tr>

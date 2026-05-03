@@ -1,0 +1,16 @@
+{% load i18n %}
+
+<tr id="activity-row-{{ activity.pk }}">
+  <td>{{ activity.name }}</td>
+  <td>{{ activity.description }}</td>
+  <td>
+    <button class="btn btn-sm btn-link text-info text-decoration-none"
+            title="{% translate "View activity details" %}"
+            hx-get="{% url 'attendance:activity-unfold' activity.pk %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-eye fs-5"></i>
+    </button>
+  </td>
+</tr>

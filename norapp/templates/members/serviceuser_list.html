@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Service users" %} - Norapp
+{% endblock title %}
+{% block content %}
+  {% include "members/partials/serviceuser_list_content.html" %}
+{% endblock content %}

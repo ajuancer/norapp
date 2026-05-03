@@ -1,0 +1,811 @@
+# Traducciones de los elementos de la aplicación
+# Copyright (C) 2026
+# This file is distributed under the same license as the rest of the app.
+# Juan Cerdeño <hi@juancer.me>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-03 08:25+0000\n"
+"PO-Revision-Date: 2026-05-03 10:28+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "Optional description..."
+msgstr "Descripción opcional..."
+
+msgid "Optional notes regarding the session..."
+msgstr "Notas opcionales sobre la sesión..."
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Activity"
+msgstr "Actividad"
+
+msgid "Activities"
+msgstr "Actividades"
+
+msgid "Programmed"
+msgstr "Programado"
+
+msgid "Completed"
+msgstr "Completado"
+
+msgid "Unjustified Absence"
+msgstr "Ausencia injustificada"
+
+msgid "Hospitalized Absence"
+msgstr "Ausencia por hospitalización"
+
+msgid "Staff Absence"
+msgstr "Ausencia de personal"
+
+msgid "Holiday"
+msgstr "Vacaciones"
+
+msgid "Service User"
+msgstr "Usuario"
+
+msgid "Date and Time"
+msgstr "Fecha y hora"
+
+msgid "Notes"
+msgstr "Notas"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Session"
+msgstr "Sesión"
+
+msgid "Sessions"
+msgstr "Sesiones"
+
+msgid "Enter next receipt sequence number"
+msgstr "Indique el siguiente número de secuencia de factura"
+
+msgid ""
+"Warning: Modifying this will change the starting number for the next "
+"generated receipt.Ensure it is higher than the currently issued receiptsto "
+"avoid accounting errors."
+msgstr ""
+"Advertencia: Modificar este valor puede provocar error de numeración en las "
+"facturas generadas a partir de ahora."
+
+msgid "The receipt sequence seed must be 0 or greater."
+msgstr "El número de secuencia debe ser igual o mayor de 0."
+
+msgid "A bank account cannot be linked to both a Service User and a Sponsor."
+msgstr ""
+"Una cuenta de banco no puede estar asociada a un usuario y socio "
+"simultáneamente."
+
+msgid "A bank account must be linked to either a Service User or a Sponsor."
+msgstr ""
+"Una cuenta de banco debe estar asociada siempre a un usuario o a un socio."
+
+msgid "Cadence is required for Sponsor bank accounts."
+msgstr "La cadencia es requerida para las cuentas bancarias de socios."
+
+msgid "Yearly"
+msgstr "Anualmente"
+
+msgid "Trimestral (Quarterly)"
+msgstr "Trimestralmente"
+
+msgid "Semestral (Biannual)"
+msgstr "Semestralmente"
+
+msgid "Sponsor"
+msgstr "Socio"
+
+msgid "Country code"
+msgstr "Código de país"
+
+msgid "Control Digit 1"
+msgstr "Dígito de control 1"
+
+msgid "Bank Entity"
+msgstr "Entidad"
+
+msgid "Branch Code"
+msgstr "Sucursal"
+
+msgid "Control Digit 2"
+msgstr "Dígito de control 2"
+
+msgid "Account Number"
+msgstr "Número de cuenta"
+
+msgid "Observations"
+msgstr "Observaciones"
+
+msgid "Cadence"
+msgstr "Cadencia"
+
+msgid "Required if linked to a Sponsor."
+msgstr "Requerido si se liga a un socio."
+
+msgid "Price Per Session"
+msgstr "Precio por sesión"
+
+msgid "Activity Price"
+msgstr "Precio de actividad"
+
+msgid "Activity Prices"
+msgstr "Precios de activitidades"
+
+msgid "Current Seed"
+msgstr "Semilla actual"
+
+msgid "Receipt Sequence Configuration"
+msgstr "Configuración de secuencia de factura"
+
+msgid "Receipt Sequence Configurations"
+msgstr "Configuraciones de secuencia de facturas"
+
+msgid "Date Range Start"
+msgstr "Fecha de inicio de rango"
+
+msgid "Date Range End"
+msgstr "Fecha de fin de rango"
+
+msgid "Generation Date"
+msgstr "Fecha de generación"
+
+msgid "Receipt Reference Number"
+msgstr "Número de referencia de factura"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Receipt"
+msgstr "Factura"
+
+msgid "Receipts"
+msgstr "Facturas"
+
+msgid "Number of Sessions"
+msgstr "Número de sesiones"
+
+msgid "Line Item Total"
+msgstr "Total de línea"
+
+msgid "Receipt Line Item"
+msgstr "Línea de factura"
+
+msgid "Receipt Line Items"
+msgstr "Líneas de factura"
+
+msgid "Discount Name"
+msgstr "Nombre del descuento"
+
+msgid "Discount Value"
+msgstr "Valor del descuento"
+
+msgid "Discount"
+msgstr "Descuento"
+
+msgid "Discounts"
+msgstr "Descuentos"
+
+msgid "Street Address"
+msgstr "Dirección"
+
+msgid "City"
+msgstr "Ciudad"
+
+msgid "Postal Code"
+msgstr "Código postal"
+
+msgid "Province"
+msgstr "Provincia"
+
+msgid "Floor, Door, etc."
+msgstr "Piso, puerta, etc."
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "Addresses"
+msgstr "Direcciones"
+
+msgid "DNI"
+msgstr "DNI"
+
+msgid "Surname"
+msgstr "Apellidos"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Email Notifications"
+msgstr "Notificaciones por correo electrónico"
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Registration Date"
+msgstr "Fecha de registro"
+
+msgid "Deactivation Date"
+msgstr "Fecha de baja"
+
+msgid "Grade I"
+msgstr "Grado I"
+
+msgid "Grade II"
+msgstr "Grado II"
+
+msgid "Grade III"
+msgstr "Grado III"
+
+msgid "Percentage from 0.00 to 100.00"
+msgstr "Porcentaje de 0 a 100"
+
+msgid "Degree"
+msgstr "Grado"
+
+msgid "Study center"
+msgstr "Centro"
+
+msgid "Diagnostic"
+msgstr "Diagnóstico"
+
+#, python-format
+msgid "Diagnostic: %(diagnostic)s (%(percentage)s%%)"
+msgstr "Diagnóstico: %(diagnostic)s (%(percentage)s%%)"
+
+msgid "Date of Birth"
+msgstr "Fecha de nacimiento"
+
+msgid "Sponsors"
+msgstr "Socios"
+
+msgid "Brothers"
+msgstr "Hermanos"
+
+msgid "Service Users"
+msgstr "Usuario"
+
+msgid "CIF / VAT Number"
+msgstr "Número CIF / VAT"
+
+msgid "Legal Name"
+msgstr "Nombre legal"
+
+msgid "Registration date"
+msgstr "Fecha de registro"
+
+msgid "Deactivation date"
+msgstr "Fecha de generación"
+
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Companies"
+msgstr "Empresas"
+
+msgid "Individual"
+msgstr "Persona"
+
+msgid "Individuals"
+msgstr "Persona"
+
+msgid "Sponsor Number"
+msgstr "Número de socio"
+
+#, python-format
+msgid "Sponsor #%(number)s: %(name)s"
+msgstr "Socio #%(number)s: %(name)s"
+
+msgid "A sponsor cannot be both an individual and a company."
+msgstr "Un socio no puede ser individuo y empresa a la vez."
+
+msgid "A sponsor must be linked to either an individual or a company."
+msgstr ""
+"Una cuenta de banco debe estar asociada siempre a un usuario o a un socio."
+
+#, python-format
+msgid "A Service User can only be related to a maximum of %(max)s sponsors."
+msgstr "Un usuario puede estar relacionado con un máximo de %(max)s socios."
+
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+msgid "This is not the page you were looking for"
+msgstr "Esta no es la página que estabas buscando"
+
+msgid "Server error"
+msgstr "Error de servidor"
+
+msgid "Looks like something went wrong"
+msgstr "Parece que algo salió mal"
+
+msgid "Contact IT."
+msgstr "Contacta con el equipo de informática."
+
+msgid "Sign In"
+msgstr "Iniciar sesión"
+
+msgid "Sign in with a passkey"
+msgstr "Inicia sesión con llave"
+
+msgid "Send me a sign-in code"
+msgstr "Enviar código de un solo uso"
+
+msgid "Password Reset"
+msgstr "Resetear contraseña"
+
+msgid ""
+"Forgotten your password? This users of this app are managed directly by IT "
+"service."
+msgstr ""
+"¿Has olvidado la contraseña? Los usuarios de esta aplicación son manejados "
+"por el equipo de informática. Contacta con ellos."
+
+msgid "Return to Sign In"
+msgstr "Volver a la página de inicio de sesión"
+
+msgid "New activity"
+msgstr "Nueva actividad"
+
+msgid "Edit activity"
+msgstr "Editar actividad"
+
+msgid "Activies"
+msgstr "Actividades"
+
+msgid "Add session"
+msgstr "Añadir sesión"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Activity details"
+msgstr "Detalles de actividad"
+
+msgid "Price per session"
+msgstr "Precio por sesión"
+
+msgid "Associated sessions"
+msgstr "Sesiones asociadas"
+
+msgid "Loading"
+msgstr "Cargando"
+
+msgid "Loading sessions"
+msgstr "Cargando sesiones"
+
+msgid "Confirm deletion"
+msgstr "Confirmar eliminación"
+
+msgid "Are you sure you want to delete"
+msgstr "¿Seguro que quieres borrar esto"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Yes, delete"
+msgstr "Si, eliminar"
+
+msgid "Confirm session deletion"
+msgstr "Confirmar eliminación de sesión"
+
+msgid "Are you sure? This action cannnot be undone"
+msgstr "¿Seguro? Esta acción no se puede deshacer"
+
+msgid "Session details"
+msgstr "Detalles de sesión"
+
+msgid "Cerrar"
+msgstr "Cerrar"
+
+msgid "Activity data"
+msgstr "Datos de actividad"
+
+msgid "Pricing details"
+msgstr "Detalles de precio"
+
+msgid "Add activity"
+msgstr "Añadir actividad"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "View activity details"
+msgstr "Ver detalles de actividad"
+
+msgid "Service user"
+msgstr "Usuario"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "View details"
+msgstr "Ver detalles de actividad"
+
+msgid "Edit session"
+msgstr "Editar sesión"
+
+msgid "Delete session"
+msgstr "Eliminar sesión"
+
+msgid "No sessions have been scheduled yet"
+msgstr "No hay sesiones programadas todavía"
+
+msgid "Mostrando"
+msgstr "Mostrando"
+
+msgid "to"
+msgstr "hasta"
+
+msgid "de"
+msgstr "de"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Load more activities"
+msgstr "Cargar más actividades"
+
+msgid "Date and time"
+msgstr "Fecha y hora"
+
+msgid "No notes were written for this session"
+msgstr "No se escribieron notas sobre la sesión"
+
+msgid "Search by name, DNI, or email..."
+msgstr "Buscar por nombre, DNI o correo..."
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "Load more sessions"
+msgstr "Cargar más sesiones"
+
+msgid "New session"
+msgstr "Añadir sesión"
+
+msgid "new session"
+msgstr "añadir sesión"
+
+msgid "I hope you're having a nice day!"
+msgstr "¡Espero que tengas un buen día!"
+
+msgid "Generate new receipt"
+msgstr "Generar nueva factura"
+
+msgid "Generate"
+msgstr "Generar"
+
+msgid "Bills"
+msgstr "Facturas"
+
+msgid "Load more bills..."
+msgstr "Cargar más facturas..."
+
+msgid "Receipt configuration"
+msgstr "Configuración de secuencia de factura"
+
+msgid "Update base number"
+msgstr "Actualizar número base"
+
+msgid "Generate PDF"
+msgstr "Generar PDF"
+
+msgid "General information"
+msgstr "Información general"
+
+msgid "Date interval"
+msgstr "Rango de fechas"
+
+msgid "Activities and billing details"
+msgstr "Detalles de actividad"
+
+msgid "No activities found for this billing period."
+msgstr "No hay actividades para este rango de fechas."
+
+msgid "Final price"
+msgstr "Precio final"
+
+msgid "Bill config"
+msgstr "Configuración de factura"
+
+msgid "Create bill"
+msgstr "Crear factura"
+
+msgid "Bill id"
+msgstr "Referencia"
+
+msgid "Billing"
+msgstr "Facturación"
+
+msgid "Dashboard"
+msgstr "Panel"
+
+msgid "Members"
+msgstr "Miembros"
+
+msgid "Active Service Users"
+msgstr "Usuarios activos"
+
+msgid "Sponsors:"
+msgstr "Socios:"
+
+msgid "View all members"
+msgstr "Ver todos los miembros"
+
+msgid "Attendance"
+msgstr "Asistencia"
+
+msgid "Sessions completed this month"
+msgstr "Sesiones completadas este mes"
+
+msgid "Active Activities:"
+msgstr "Actividades:"
+
+msgid "Manage sessions"
+msgstr "Manejar sesiones"
+
+msgid "Receipts Generated This Month"
+msgstr "Facturas generadas este mes"
+
+msgid "View receipts"
+msgstr "Ver facturas"
+
+msgid "Recent Sessions"
+msgstr "Sesiones recientes"
+
+msgid "View All"
+msgstr "Ver todo"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "No recent sessions found."
+msgstr "No se han encontrado sesiones recientes."
+
+msgid "Latest Receipts"
+msgstr "Últimas facturas"
+
+msgid "Ref"
+msgstr "Ref"
+
+msgid "No recent receipts found."
+msgstr "No se han encontrado facturas."
+
+msgid "Toggle menu"
+msgstr "Menú"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Norapp Home"
+msgstr "Inicio de Norapp"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Service users"
+msgstr "Usuarios"
+
+msgid "User session"
+msgstr "Usuario"
+
+msgid "My Profile"
+msgstr "Mi perfil"
+
+msgid "Sign Out"
+msgstr "Cerrar sesión"
+
+msgid "Sign Up"
+msgstr "Iniciar sesión"
+
+msgid "Personal information"
+msgstr "Información personal"
+
+msgid "Email notifications"
+msgstr "Notificaciones por correo electrónico"
+
+msgid "Birth date"
+msgstr "Fecha de nacimiento"
+
+msgid "Disability data"
+msgstr "Datos de discapacidad"
+
+msgid "Percentage"
+msgstr "Porcentaje"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "No disability registered"
+msgstr "No has datos registrados"
+
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+msgid "This action cannot be undone"
+msgstr "¿Seguro? Esta acción no se puede deshacer"
+
+msgid "Optional"
+msgstr "Opcional"
+
+msgid "Format: Country - Control - Entity - Branch - Control - Account"
+msgstr ""
+"Formato: País - Control - Entidad - Sucursal - Control - Número de cuenta"
+
+msgid "Add service user"
+msgstr "Añadir usuario"
+
+msgid "Disability degree"
+msgstr "Grado de discapacidad"
+
+msgid "Load more users..."
+msgstr "Cargar más..."
+
+msgid "Sponsor information"
+msgstr "Información del socio"
+
+msgid "Addres"
+msgstr "Dirección"
+
+msgid "Legal name"
+msgstr "Nombre legal"
+
+msgid "Sponsored Service Users"
+msgstr "Usuarios con socios"
+
+msgid "This sponsor is not currently linked to any service users."
+msgstr "Este socio no está ligado a usuarios."
+
+msgid "Sponsor Observations"
+msgstr "Observaciones"
+
+msgid "Bank Account"
+msgstr "Cuenta bancaria"
+
+msgid "Confirm Deletion"
+msgstr "Confirmar eliminación"
+
+msgid "Are you sure you want to delete Sponsor"
+msgstr "¿Seguro que quieres borrar al socio"
+
+msgid "This action cannot be undone."
+msgstr "¿Seguro? Esta acción no se puede deshacer."
+
+msgid "Sponsor type"
+msgstr "Socio"
+
+msgid "Individual profile"
+msgstr "Persona"
+
+msgid "Business profile"
+msgstr "Perfil de empresa"
+
+msgid "Individual details"
+msgstr "Detalles"
+
+msgid "Company details"
+msgstr "Detalles"
+
+msgid "Internal observations"
+msgstr "Observaciones"
+
+msgid "Add sponsor"
+msgstr "Añadir socio"
+
+msgid "Search by name..."
+msgstr "Buscar por nombre..."
+
+msgid "Sponsor number"
+msgstr "Número de socio"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Affected"
+msgstr "Afectado"
+
+msgid "Collaborator"
+msgstr "Colaborador"
+
+msgid "View sponsor details"
+msgstr "Detalles de sesión"
+
+msgid "Load more sponsors..."
+msgstr "Cargar más socios..."
+
+msgid "New users"
+msgstr "Nuevo usuario"
+
+msgid "Edit user"
+msgstr "Editar"
+
+msgid "New sponsor"
+msgstr "Nuevo socio"
+
+msgid "About"
+msgstr "Sobre"
+
+msgid "Sobre"
+msgstr "Sobre"
+
+#, python-format
+msgid ""
+"A simple, easy-to-use microservice for full organization management. "
+"Developed with coffee and heart by juancer. More information at <a "
+"href=%(gh_link)s>the github repository</a>."
+msgstr ""
+"Un microservicio simple y fácil de usar para la gestión completa de la "
+"organización. Desarrollado con café y corazón por juancer. Más información "
+"en <a href=%(gh_link)s>el repo de GitHub</a>."
+
+msgid "Mi información"
+msgstr "Mi información"
+
+msgid "MFA"
+msgstr "MFA"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Personal info"
+msgstr "Información personal"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Important dates"
+msgstr "Fechas importantes"
+
+msgid "Users"
+msgstr "Usuarios"
+
+msgid "This username has already been taken."
+msgstr "Este usuario ya está en uso."
+
+msgid "Name of User"
+msgstr "Nombre de usuario"
+
+msgid "Information successfully updated"
+msgstr "Información actualizada"
+
+#~ msgid "No brothers registered"
+#~ msgstr "No hay hermanos registrados"
+
+#~ msgid "New User"
+#~ msgstr "Nuevo usuario"
+
+#~ msgid "Home"
+#~ msgstr "Inicio"

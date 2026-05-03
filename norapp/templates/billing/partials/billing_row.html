@@ -1,0 +1,15 @@
+<tr id="bill-row-{{ bill.pk }}">
+  <td>{{ bill.reference_number }}</td>
+  <td>{{ bill.service_user }}</td>
+  <td>{{ bill.generation_date }}</td>
+  <td>
+    <button class="btn btn-sm btn-link text-info text-decoration-none"
+            title="View bill details"
+            hx-get="{% url 'billing:receipt-unfold' bill.pk %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-eye fs-5"></i>
+    </button>
+  </td>
+</tr>

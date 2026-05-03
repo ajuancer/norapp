@@ -1,0 +1,323 @@
+{% load crispy_forms_tags %}
+{% load i18n %}
+
+<form hx-post="{{ form_action }}"
+      hx-target="#content-block"
+      hx-swap="outerHTML"
+      method="post"
+      novalidate>
+  {% csrf_token %}
+  <!-- Form Errors -->
+  {% if sponsor_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ sponsor_form.non_field_errors }}</div>
+  {% endif %}
+  {% if entity_form and entity_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ entity_form.non_field_errors }}</div>
+  {% endif %}
+  {% if individual_form and individual_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ individual_form.non_field_errors }}</div>
+  {% endif %}
+  {% if company_form and company_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ company_form.non_field_errors }}</div>
+  {% endif %}
+  {% if address_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ address_form.non_field_errors }}</div>
+  {% endif %}
+  {% if bank_form.non_field_errors %}
+    <div class="alert alert-danger mb-4">{{ bank_form.non_field_errors }}</div>
+  {% endif %}
+  <!-- Sponsor Type Selection (Add Mode Only) -->
+  {% if not sponsor %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">{% translate "Sponsor type" %}</div>
+      <div class="card-body">
+        <div class="d-flex gap-4">
+          <div class="form-check">
+            <input class="form-check-input cursor-pointer"
+                   type="radio"
+                   name="sponsor_type"
+                   id="type_ind"
+                   value="individual"
+                   {% if sponsor_type == 'individual' or not sponsor_type %}checked{% endif %}
+                   onchange="toggleSponsorType()" />
+            <label class="form-check-label cursor-pointer" for="type_ind">{% translate "Individual profile" %}</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input cursor-pointer"
+                   type="radio"
+                   name="sponsor_type"
+                   id="type_com"
+                   value="company"
+                   {% if sponsor_type == 'company' %}checked{% endif %}
+                   onchange="toggleSponsorType()" />
+            <label class="form-check-label cursor-pointer" for="type_com">{% translate "Business profile" %}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card mb-4" id="ind_card">
+      <div class="card-header fw-semibold">{% translate "Individual details" %}</div>
+      <div class="card-body">{{ individual_form|crispy }}</div>
+    </div>
+    <div class="card mb-4" id="com_card">
+      <div class="card-header fw-semibold">{% translate "Company details" %}</div>
+      <div class="card-body">{{ company_form|crispy }}</div>
+    </div>
+  {% else %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">
+        {% if is_individual %}
+          {% translate "Individual details" %}
+        {% else %}
+          {% translate "Company details" %}
+        {% endif %}
+      </div>
+      <div class="card-body">{{ entity_form|crispy }}</div>
+    </div>
+  {% endif %}
+  <!-- Address Section -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Address" %}</div>
+    <div class="card-body">{{ address_form|crispy }}</div>
+  </div>
+  <!-- Bank Account Section -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Bank account" %}</div>
+    <div class="card-body">
+      <label class="form-label mb-2 text-muted small">
+        {% translate "Format: Country - Control - Entity - Branch - Control - Account" %}
+      </label>
+      <div class="d-flex flex-wrap gap-2 align-items-start mb-4">
+        <!-- Country Code -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.country_code.html_name }}"
+                 id="{{ bank_form.country_code.id_for_label }}"
+                 class="form-control text-center bank-input text-uppercase"
+                 maxlength="2"
+                 placeholder="ES"
+                 value="{{ bank_form.country_code.value|default_if_none:'' }}" />
+          {% if bank_form.country_code.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.country_code.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Control Digit 1 -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.control_digit_1.html_name }}"
+                 id="{{ bank_form.control_digit_1.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="2"
+                 placeholder="00"
+                 value="{{ bank_form.control_digit_1.value|default_if_none:'' }}" />
+          {% if bank_form.control_digit_1.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.control_digit_1.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Bank Entity -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.bank_entity.html_name }}"
+                 id="{{ bank_form.bank_entity.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="4"
+                 placeholder="0000"
+                 value="{{ bank_form.bank_entity.value|default_if_none:'' }}" />
+          {% if bank_form.bank_entity.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.bank_entity.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Branch Code -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.branch_code.html_name }}"
+                 id="{{ bank_form.branch_code.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="4"
+                 placeholder="0000"
+                 value="{{ bank_form.branch_code.value|default_if_none:'' }}" />
+          {% if bank_form.branch_code.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.branch_code.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Control Digit 2 -->
+        <div class="bankAccount">
+          <input type="text"
+                 name="{{ bank_form.control_digit_2.html_name }}"
+                 id="{{ bank_form.control_digit_2.id_for_label }}"
+                 class="form-control text-center bank-input"
+                 maxlength="2"
+                 placeholder="00"
+                 value="{{ bank_form.control_digit_2.value|default_if_none:'' }}" />
+          {% if bank_form.control_digit_2.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.control_digit_2.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="pt-2 text-muted fw-bold">-</div>
+        <!-- Account Number -->
+        <div class="flex-grow-1 bankAccount">
+          <input type="text"
+                 name="{{ bank_form.account_number.html_name }}"
+                 id="{{ bank_form.account_number.id_for_label }}"
+                 class="form-control bank-input"
+                 maxlength="10"
+                 placeholder="0000000000"
+                 value="{{ bank_form.account_number.value|default_if_none:'' }}" />
+          {% if bank_form.account_number.errors %}
+            <div class="text-danger small mt-1">{{ bank_form.account_number.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+      <!-- Cadence and Observations -->
+      <div class="row">
+        <div class="col-md-6">{{ bank_form.cadence|as_crispy_field }}</div>
+        <div class="col-md-6">{{ bank_form.observations|as_crispy_field }}</div>
+      </div>
+    </div>
+  </div>
+  <!-- Internal Observations -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Internal observations" %}</div>
+    <div class="card-body">{{ sponsor_form|crispy }}</div>
+  </div>
+  <!-- Actions -->
+  <div class="d-flex gap-2">
+    <button type="submit"
+            class="btn btn-outline-primary d-inline-flex align-items-center gap-2">
+      <i class="bi bi-check-circle"></i> {{ submit_label|default:"Guardar cambios" }}
+    </button>
+    <button type="button"
+            class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+            hx-get="{{ cancel_url }}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">
+      <i class="bi bi-x-circle"></i> {% translate "Cancel" %}
+    </button>
+  </div>
+</form>
+{% if not sponsor %}
+  <script>
+    document.getElementById('com_card').style.display = 'none';
+
+    function toggleSponsorType() {
+      const checkedRadio = document.querySelector('input[name="sponsor_type"]:checked');
+      if (!checkedRadio) return;
+      const type = checkedRadio.value;
+      const indCard = document.getElementById('ind_card');
+      const comCard = document.getElementById('com_card');
+
+      if (type === 'individual') {
+        indCard.style.display = 'block';
+        comCard.style.display = 'none';
+      } else {
+        indCard.style.display = 'none';
+        comCard.style.display = 'block';
+      }
+    }
+    toggleSponsorType();
+  </script>
+{% endif %}
+<script>
+  // OpenStreetMap Autocomplete Script
+  (function() {
+    const addressInput = document.getElementById('id_addr-street_address');
+
+    let suggestionsList = document.getElementById('osm-suggestions');
+    if (!suggestionsList) {
+      suggestionsList = document.createElement('ul');
+      suggestionsList.id = 'osm-suggestions';
+      suggestionsList.className = 'list-group position-absolute w-100 z-3 d-none shadow-sm';
+    }
+
+    let timeoutId;
+
+    if (addressInput) {
+      const streetAddressContainer = document.getElementById('div_id_addr-street_address');
+      if (streetAddressContainer) {
+        streetAddressContainer.classList.add('position-relative');
+        streetAddressContainer.appendChild(suggestionsList);
+      }
+
+      addressInput.addEventListener('input', function() {
+        clearTimeout(timeoutId);
+        const query = this.value;
+
+        if (query.length < 3) {
+          suggestionsList.classList.add('d-none');
+          return;
+        }
+
+        timeoutId = setTimeout(() => {
+          fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5&lon=-3&lat=40`)
+            .then(response => response.json())
+            .then(data => {
+              suggestionsList.innerHTML = '';
+
+              if (data.features.length > 0) {
+                suggestionsList.classList.remove('d-none');
+
+                data.features.forEach(feature => {
+                  const props = feature.properties;
+                  const addressParts = [props.street || props.name, props.housenumber, props.city, props.postcode].filter(Boolean);
+                  const fullAddress = addressParts.join(', ');
+
+                  const li = document.createElement('li');
+                  li.className = 'list-group-item list-group-item-action cursor-pointer';
+                  li.style.cursor = 'pointer';
+                  li.textContent = fullAddress;
+
+                  li.addEventListener('click', function() {
+                    addressInput.value = (props.street || props.name || '') + (props.housenumber ? ' ' + props.housenumber : '');
+                    suggestionsList.classList.add('d-none');
+
+                    document.getElementById('id_addr-city').value = props.city || '';
+                    document.getElementById('id_addr-postal_code').value = props.postcode || '';
+                  });
+
+                  suggestionsList.appendChild(li);
+                });
+              } else {
+                suggestionsList.classList.add('d-none');
+              }
+            })
+            .catch(error => console.error('Error fetching OSM data:', error));
+        }, 300);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (e.target !== addressInput && e.target !== suggestionsList) {
+          suggestionsList.classList.add('d-none');
+        }
+      });
+    }
+  })();
+
+  // Bank Account Auto-Advance Logic
+  (function() {
+    const bankInputs = document.querySelectorAll('.bank-input');
+
+    bankInputs.forEach((input, index) => {
+      // Move forward on input
+      input.addEventListener('input', function() {
+        if (this.value.length >= this.maxLength) {
+          if (index < bankInputs.length - 1) {
+            bankInputs[index + 1].focus();
+          }
+        }
+      });
+
+      // Move backward on backspace if empty
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+          e.preventDefault();
+          bankInputs[index - 1].focus();
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,59 @@
+{% load i18n %}
+
+<div class="modal fade"
+     id="createBillModal"
+     tabindex="-1"
+     aria-labelledby="createBillModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="createBillModalLabel">{% translate "Generate new receipt" %}</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"></button>
+      </div>
+      <form hx-post="{% url 'billing:receipt-add' %}"
+            hx-target="#modal-container"
+            hx-swap="innerHTML">
+        <div class="modal-body">
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+          {{ form.as_p }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" %}</button>
+          <button type="submit" class="btn btn-primary">{% translate "Generate" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  (function() {
+    var modalElement = document.getElementById('createBillModal');
+    var modalInstance = new bootstrap.Modal(modalElement);
+    modalInstance.show();
+  })();
+</script>
+<script>
+  document.body.addEventListener("closeModal", function() {
+    var openModalElement = document.querySelector('.modal.show');
+
+    if (openModalElement) {
+      var modalInstance = bootstrap.Modal.getInstance(openModalElement);
+      if (modalInstance) {
+        modalInstance.hide();
+      }
+    }
+  });
+
+  document.body.addEventListener('hidden.bs.modal', function() {
+    document.getElementById('modal-container').innerHTML = '';
+  });
+</script>

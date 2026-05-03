@@ -1,0 +1,199 @@
+{% load static i18n %}
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Factura {{ receipt.reference_number }}</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 2cm;
+
+        @bottom-right {
+          content: "Página " counter(page) " de " counter(pages);
+          font-size: 10pt;
+          color: #777;
+        }
+      }
+
+      body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      /* Header Layout */
+      .header {
+        border-bottom: 2px solid #2c3e50;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+
+      .header::after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+
+      .logo {
+        max-width: 180px;
+        max-height: 80px;
+        float: left;
+      }
+
+      .header-text {
+        text-align: right;
+        float: right;
+      }
+
+      .header-text h1 {
+        margin: 0 0 5px 0;
+        color: #2c3e50;
+        font-size: 28px;
+        letter-spacing: 2px;
+      }
+
+      .header-text p {
+        margin: 0;
+        color: #555;
+      }
+
+      /* Client Info Section */
+      .client-info {
+        margin-bottom: 40px;
+      }
+
+      .client-info h3 {
+        margin-bottom: 10px;
+        color: #2c3e50;
+        font-size: 16px;
+        text-transform: uppercase;
+      }
+
+      .client-info p {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      /* Table Styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #e0e0e0;
+        padding: 12px 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #f8f9fa;
+        color: #2c3e50;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      .text-right {
+        text-align: right;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* Row Specifics */
+      .discount-row td {
+        color: #d9534f;
+      }
+
+      .total-row td {
+        font-weight: bold;
+        font-size: 16px;
+        color: #2c3e50;
+        border-bottom: none;
+        border-top: 2px solid #2c3e50;
+        padding-top: 15px;
+      }
+
+      .signature-block {
+        margin-top: 60px;
+        text-align: right;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="{% static 'images/logo.png' %}"
+           class="logo"
+           alt="Logotipo de nora" />
+      <div class="header-text">
+        <h1>FACTURA</h1>
+        <p>
+          <strong>Ref:</strong> {{ receipt.reference_number }}
+          <br />
+          <strong>Fecha:</strong> {{ receipt.generation_date|date:"d/m/Y" }}
+          <br />
+          <strong>Periodo:</strong> {{ receipt.date_range_start|date:"d/m/Y" }} - {{ receipt.date_range_end|date:"d/m/Y" }}
+        </p>
+      </div>
+    </div>
+    <div class="client-info">
+      <h3>Facturado a:</h3>
+      <p>
+        <strong>{{ receipt.service_user.name }} {{ receipt.service_user.surname }}</strong>
+        <br />
+        DNI: {{ receipt.service_user.dni }}
+        <br />
+        {{ receipt.service_user.address.street_address }}
+        <br />
+        {{ receipt.service_user.address.postal_code }} - {{ receipt.service_user.address.city }} ({{ receipt.service_user.address.province }})
+      </p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Actividad</th>
+          <th class="text-center">Sesiones</th>
+          <th class="text-right">Precio por sesión</th>
+          <th class="text-right">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in receipt.line_items.all %}
+          <tr>
+            <td>{{ item.activity.name }}</td>
+            <td class="text-center">{{ item.number_of_sessions }}</td>
+            <td class="text-right">{{ item.price_per_session|floatformat:2 }} €</td>
+            <td class="text-right">{{ item.total|floatformat:2 }} €</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="text-center">No hay conceptos en esta factura.</td>
+          </tr>
+        {% endfor %}
+        {% for discount in receipt.discounts.all %}
+          <tr class="discount-row">
+            <td colspan="3" class="text-right">Descuento: {{ discount.name }}</td>
+            <td class="text-right">-{{ discount.value|floatformat:2 }} €</td>
+          </tr>
+        {% endfor %}
+        <tr class="total-row">
+          <td colspan="3" class="text-right">TOTAL:</td>
+          <td class="text-right">{{ receipt.total|floatformat:2 }} €</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="signature-block">
+      {% language 'es' %}
+        En Mieres, a {{ receipt.generation_date|date:"j \d\e F \d\e Y"|lower }}
+      {% endlanguage %}
+    </div>
+  </body>
+</html>

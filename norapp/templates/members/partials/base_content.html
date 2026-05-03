@@ -1,0 +1,17 @@
+{% load i18n %}
+
+<div id="content-block" class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+      {% block breadcrumb %}
+        <span class="fw-semibold text-dark">{% translate "Service users" %}</span>
+      {% endblock breadcrumb %}
+    </h2>
+    <div>
+      {% block header_actions %}
+      {% endblock header_actions %}
+    </div>
+  </div>
+  {% block inner_content %}
+  {% endblock inner_content %}
+</div>

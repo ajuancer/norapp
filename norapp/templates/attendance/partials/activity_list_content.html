@@ -1,0 +1,33 @@
+{% extends "attendance/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <span class="fw-semibold">{% translate "Activities" %}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <button class="btn btn-outline-primary d-inline-flex align-items-center gap-2"
+          hx-get="{% url 'attendance:activity-add' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+    <i class="bi bi-plus-circle"></i> {% translate "Add activity" %}
+  </button>
+{% endblock header_actions %}
+{% block inner_content %}
+  <table class="table table-hover align-middle shadow-sm rounded">
+    <thead class="table-light">
+      <tr>
+        <th>{% translate "Name" %}</th>
+        <th>{% translate "Description" %}</th>
+        <th>{% translate "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"
+           hx-trigger="refreshTable from:body"
+           hx-get="?page=1"
+           hx-swap="innerHTML">
+      {% include "attendance/partials/activity_table_body.html" %}
+    </tbody>
+  </table>
+{% endblock inner_content %}

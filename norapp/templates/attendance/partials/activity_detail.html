@@ -1,0 +1,176 @@
+{% extends "attendance/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  <button type="button"
+          class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+          style="font-size: inherit"
+          hx-get="{% url 'attendance:activity-list' %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">{% translate "Activies" %}</button>
+  <span class="text-muted mx-2">&gt;</span>
+  <span class="fw-semibold text-muted">{{ activity.name }}</span>
+{% endblock breadcrumb %}
+{% block header_actions %}
+  <button type="button"
+          class="btn btn-outline-primary d-inline-flex align-items-center gap-2"
+          hx-get="{% url 'attendance:session-add' %}?activity={{ activity.pk }}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+    <i class="bi bi-plus-circle"></i> {% translate "Add session" %}
+  </button>
+  <button type="button"
+          class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+          hx-get="{% url 'attendance:activity-edit' activity.pk %}"
+          hx-target="#content-block"
+          hx-swap="outerHTML"
+          hx-push-url="true">
+    <i class="bi bi-pencil-square"></i> {% translate "Edit" %}
+  </button>
+  <button type="button"
+          class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+          data-bs-toggle="modal"
+          data-bs-target="#deleteConfirmModal">
+    <i class="bi bi-trash3"></i> {% translate "Delete" %}
+  </button>
+{% endblock header_actions %}
+{% block inner_content %}
+  <!-- Activity Details Card -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Activity details" %}</div>
+    <div class="card-body">
+      <p>
+        <strong>{% translate "Name" %}:</strong> {{ activity.name }}
+      </p>
+      <p class="mb-0">
+        <strong>{% translate "Description" %}:</strong> {{ activity.description|default:"No description provided." }}
+      </p>
+      <p class="mb-0">
+        <strong>{% translate "Price per session" %}:</strong> {{ activity.billing_price.price_per_session }}€
+      </p>
+    </div>
+  </div>
+  <!-- Associated Sessions Table Card (Lazy Loaded via HTMX) -->
+  <div class="card mb-4">
+    <div class="card-header fw-semibold">{% translate "Associated sessions" %}</div>
+    <div class="card-body p-0">
+      <!-- HTMX Lazy Loading Trigger -->
+      <div hx-get="{% url 'attendance:activity-sessions-fragment' activity.pk %}"
+           hx-trigger="load"
+           hx-swap="innerHTML">
+        <div class="text-center py-5 text-muted">
+          <div class="spinner-border spinner-border-sm me-2" role="status">
+            <span class="visually-hidden">{% translate "Loading" %}...</span>
+          </div>
+          {% translate "Loading sessions" %}...
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade"
+       id="deleteConfirmModal"
+       tabindex="-1"
+       aria-labelledby="deleteConfirmModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteConfirmModalLabel">{% translate "Confirm deletion" %}</h5>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          {% translate "Are you sure you want to delete" %} <strong>{{ activity.name }}</strong>?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" %}</button>
+          <button type="button"
+                  class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+                  hx-delete="{% url 'attendance:activity-delete' activity.pk %}"
+                  hx-target="#content-block"
+                  hx-swap="outerHTML"
+                  hx-push-url="true"
+                  data-bs-dismiss="modal">{% translate "Yes, delete" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade"
+       id="deleteSessionModal"
+       tabindex="-1"
+       aria-labelledby="deleteSessionModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteSessionModalLabel">{% translate "Confirm session deletion" %}</h5>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+        </div>
+        <div class="modal-body">{% translate "Are you sure? This action cannnot be undone" %}</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" %}</button>
+          <!-- Note: hx-delete and hx-target will be injected by the JS below -->
+          <button type="button"
+                  id="confirmDeleteSessionBtn"
+                  class="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+                  hx-swap="outerHTML"
+                  data-bs-dismiss="modal">{% translate "Yes, delete" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade"
+       id="detailSessionModal"
+       tabindex="-1"
+       aria-labelledby="detailSessionModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailSessionModalLabel">{% translate "Session details" %}</h5>
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+        </div>
+        <!-- HTMX Target -->
+        <div class="modal-body" id="detailSessionModalBody">
+          <div class="text-center py-4 text-muted">
+            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+            Loading details...
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cerrar" %}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Script to pass data from the table row to the shared modal -->
+  <script>
+    document.getElementById('deleteSessionModal').addEventListener('show.bs.modal', function(event) {
+      const button = event.relatedTarget; // Button that triggered the modal
+
+      // Extract info from data-* attributes on the button
+      const deleteUrl = button.getAttribute('data-delete-url');
+      const targetRow = button.getAttribute('data-target-row');
+
+      // Update the confirm button inside the modal
+      const confirmBtn = document.getElementById('confirmDeleteSessionBtn');
+      confirmBtn.setAttribute('hx-delete', deleteUrl);
+      confirmBtn.setAttribute('hx-target', targetRow);
+
+      // Tell HTMX to re-scan this button so it recognizes the new attributes
+      htmx.process(confirmBtn);
+    });
+  </script>
+{% endblock inner_content %}

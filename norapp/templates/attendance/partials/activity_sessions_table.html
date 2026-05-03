@@ -1,0 +1,80 @@
+{% load i18n %}
+
+<div id="activity-sessions-container">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>{% translate "Service user" %}</th>
+          <th>{% translate "Date" %}</th>
+          <th>{% translate "Time" %}</th>
+          <th>{% translate "State" %}</th>
+          <th>{% translate "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for session in page_obj %}
+          <tr id="session-row-{{ session.pk }}">
+            <td>{{ session.service_user }}</td>
+            <td>{{ session.datetime|date:"Y-m-d" }}</td>
+            <td>{{ session.datetime|time:"H:i" }}</td>
+            <td>{{ session.get_state_display }}</td>
+            <td>
+              <button type="button"
+                      class="btn btn-sm btn-link text-info text-decoration-none"
+                      data-bs-toggle="modal"
+                      data-bs-target="#detailSessionModal"
+                      hx-get="{% url 'attendance:session-unfold' session.pk %}"
+                      hx-target="#detailSessionModalBody"
+                      title="{% translate "View details" %}">
+                <i class="bi bi-eye fs-5"></i>
+              </button>
+              <button class="btn btn-sm btn-link text-secondary text-decoration-none"
+                      title="{% translate "Edit session" %}"
+                      hx-get="{% url 'attendance:session-edit' session.pk %}?activity={{ activity.pk }}"
+                      hx-target="#content-block"
+                      hx-swap="outerHTML"
+                      hx-push-url="true">
+                <i class="bi bi-pencil-square fs-5"></i>
+              </button>
+              <button class="btn btn-sm btn-link text-danger text-decoration-none"
+                      title="{% translate "Delete session" %}"
+                      data-bs-toggle="modal"
+                      data-bs-target="#deleteSessionModal"
+                      data-delete-url="{% url 'attendance:session-delete' session.pk %}"
+                      data-target-row="#session-row-{{ session.pk }}">
+                <i class="bi bi-trash fs-5"></i>
+              </button>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-muted py-4">{% translate "No sessions have been scheduled yet" %}.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <!-- HTMX Pagination Controls -->
+  {% if page_obj.has_other_pages %}
+    <div class="card-footer d-flex justify-content-between align-items-center bg-white border-top">
+      <span class="text-muted small">
+        {% translate "Mostrando" %} {{ page_obj.start_index }} {% translate "to" %} {{ page_obj.end_index }} {% translate "de" %} {{ page_obj.paginator.count }}
+      </span>
+      <div class="btn-group">
+        {% if page_obj.has_previous %}
+          <button class="btn btn-sm btn-outline-secondary"
+                  hx-get="{% url 'attendance:activity-sessions-fragment' activity.pk %}?page={{ page_obj.previous_page_number }}"
+                  hx-target="#activity-sessions-container"
+                  hx-swap="outerHTML">{% translate "Previous" %}</button>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <button class="btn btn-sm btn-outline-secondary"
+                  hx-get="{% url 'attendance:activity-sessions-fragment' activity.pk %}?page={{ page_obj.next_page_number }}"
+                  hx-target="#activity-sessions-container"
+                  hx-swap="outerHTML">{% translate "Next" %}</button>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>

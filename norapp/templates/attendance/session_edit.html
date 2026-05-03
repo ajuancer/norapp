@@ -1,0 +1,41 @@
+{% extends "attendance/partials/base_content.html" %}
+
+{% load i18n %}
+
+{% block breadcrumb %}
+  {% if activity %}
+    <!-- Breadcrumb when coming from an Activity -->
+    <button type="button"
+            class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+            style="font-size: inherit"
+            hx-get="{% url 'attendance:activity-list' %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">{% translate "Activities" %}</button>
+    <span class="text-muted mx-2">&gt;</span>
+    <button type="button"
+            class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+            style="font-size: inherit"
+            hx-get="{% url 'attendance:activity-unfold' activity.pk %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">{{ activity.name }}</button>
+    <span class="text-muted mx-2">&gt;</span>
+    <span class="fw-semibold text-muted">{% translate "Edit" %}</span>
+  {% else %}
+    <!-- Fallback Breadcrumb -->
+    <button type="button"
+            class="btn btn-link p-0 fw-semibold text-decoration-none align-baseline text-dark"
+            style="font-size: inherit"
+            hx-get="{% url 'attendance:session-list' %}"
+            hx-target="#content-block"
+            hx-swap="outerHTML"
+            hx-push-url="true">{% translate "Sessions" %}</button>
+    <span class="text-muted mx-2">&gt;</span>
+    <span class="fw-semibold text-muted">{% translate "Edit" %}</span>
+  {% endif %}
+{% endblock breadcrumb %}
+{% block inner_content %}
+  <!-- Reusing the exact same form fragment, just changing the button text -->
+  {% include "attendance/partials/session_form_fields.html" with form_action=form_action submit_label="Actualizar" cancel_url=cancel_url %}
+{% endblock inner_content %}
